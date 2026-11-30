@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipLeaf — Clean Manga Reader for Android</title>
+  <meta name="description" content="Download FlipLeaf APK for Android. Fast, ad-free manga reader with dark UI and Creator Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141418;
+      --border: #24242b;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e5194b;
+      --accent-hover: #c81340;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(229, 25, 75, 0.12);
+      border: 1px solid rgba(229, 25, 75, 0.3);
+      color: #ff4d79;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #3f3f4a;
+    }
+
+    .meta-note {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      padding: 24px 0 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Install Guide */
+    .install-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 64px;
+    }
+
+    .install-box h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(229, 25, 75, 0.15);
+      color: #ff4d79;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .step strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 56px 0 48px;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <a href="#" class="brand">
+        <span class="brand-dot"></span> FlipLeaf
+      </a>
+      <a href="https://github.com/Arpitpandey-21/flipleaf-app" target="_blank" rel="noopener" class="nav-link">
+        GitHub →
+      </a>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">v1.0.0 · Android Release</div>
+      <h1>Read manga without the clutter.</h1>
+      <p class="subtitle">
+        No popups, no broken redirects, no annoying ads. Just a fast, dark-mode Android reader built for binge-reading.
+      </p>
+
+      <div class="cta-group">
+        <!-- Agar tumhara release APK link alag ho toh neeche href update kar lena -->
+        <a href="https://github.com/Arpitpandey-21/flipleaf-app/releases/download/v1.0.0/FlipLeaf-v1.0.0.apk" class="btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download FlipLeaf APK
+        </a>
+        <a href="https://github.com/Arpitpandey-21/flipleaf-app/releases" target="_blank" rel="noopener" class="btn-secondary">
+          Release Notes
+        </a>
+      </div>
+      <p class="meta-note">Android 8.0+ · Signed APK · Free to use</p>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3>Zero Ads & Popups</h3>
+        <p>Open a chapter and start reading right away. Built specifically to avoid the spammy sites every manga reader hates.</p>
+      </div>
+      <div class="card">
+        <h3>Fast Chapter Loading</h3>
+        <p>Chapters are delivered over a global CDN so pages load quickly without freezing mid-chapter.</p>
+      </div>
+      <div class="card">
+        <h3>Creator Studio</h3>
+        <p>Want to publish your own manga or comic? Upload series covers and chapters directly from the app.</p>
+      </div>
+    </section>
+
+    <section class="install-box">
+      <h2>How to install on Android</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>Tap <strong>Download FlipLeaf APK</strong> above and wait for the file to finish downloading.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Open the APK file. If Android asks, enable <strong>Install from this source</strong> for your browser.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p>Tap <strong>Install</strong>, open FlipLeaf, and start reading.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by Arpit Pandey</span>
+      <div>
+        <a href="https://github.com/Arpitpandey-21/flipleaf-app/issues" target="_blank" rel="noopener">Report a bug</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
